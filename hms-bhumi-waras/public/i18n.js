@@ -1,0 +1,42 @@
+window.HMS_I18N = {
+  id: {
+    login_identifier: 'Username atau Email',
+    login_password: 'Kata Sandi',
+    forgot_password: 'Lupa Password?',
+    login_btn: 'Masuk ke Sistem HMS',
+    demo_roles_title: 'Akses Cepat 9 Role Demo (Password: bhumiwaras123)',
+    logout: 'Keluar',
+    nav_dashboard: 'Dashboard',
+    nav_patients: 'Data Pasien',
+    nav_doctors: 'Data Dokter',
+    nav_registrations: 'Pendaftaran',
+    nav_queues: 'Antrean',
+    nav_medical_records: 'Rekam Medis',
+    nav_inpatient: 'Rawat Inap',
+    nav_pharmacy: 'Farmasi',
+    nav_laboratory: 'Laboratorium',
+    nav_billing: 'Pembayaran',
+    nav_reports: 'Laporan',
+    nav_settings: 'Pengaturan'
+  },
+  en: {
+    login_identifier: 'Username or Email',
+    login_password: 'Password',
+    forgot_password: 'Forgot Password?',
+    login_btn: 'Sign In to HMS',
+    demo_roles_title: 'Quick Access 9 Demo Roles (Password: bhumiwaras123)',
+    logout: 'Sign Out',
+    nav_dashboard: 'Dashboard',
+    nav_patients: 'Patients',
+    nav_doctors: 'Doctors',
+    nav_registrations: 'Registrations',
+    nav_queues: 'Queues',
+    nav_medical_records: 'Medical Records',
+    nav_inpatient: 'Inpatient',
+    nav_pharmacy: 'Pharmacy',
+    nav_laboratory: 'Laboratory',
+    nav_billing: 'Billing & Payments',
+    nav_reports: 'Reports',
+    nav_settings: 'Settings'
+  }
+};

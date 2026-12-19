@@ -1,0 +1,65 @@
+TY  - JOUR
+AU  - Parnas, David Lorge
+TI  - On the criteria to be used in decomposing systems into modules
+JO  - Communications of the ACM
+PY  - 1972
+VL  - 15
+IS  - 12
+SP  - 1053
+EP  - 1058
+DO  - 10.1145/361598.361623
+ER  - 
+
+TY  - BOOK
+AU  - Gamma, Erich
+AU  - Helm, Richard
+AU  - Johnson, Ralph
+AU  - Vlissides, John
+TI  - Design patterns: Elements of reusable object-oriented software
+PB  - Addison-Wesley Professional
+PY  - 1994
+CY  - Reading, MA
+SN  - 978-0201633610
+ER  - 
+
+TY  - STD
+AU  - ISO/IEC/IEEE
+TI  - ISO/IEC/IEEE 42010:2011 Systems and software engineering — Architecture description
+PB  - IEEE
+PY  - 2011
+DO  - 10.1109/IEEESTD.2011.6129467
+ER  - 
+
+TY  - STD
+AU  - ISO/IEC/IEEE
+TI  - ISO/IEC/IEEE 29148:2018 Systems and software engineering — Life cycle processes — Requirements engineering
+PB  - IEEE
+PY  - 2018
+DO  - 10.1109/IEEESTD.2018.8559686
+ER  - 
+
+TY  - BOOK
+AU  - Kleppmann, Martin
+TI  - Designing data-intensive applications: The big ideas behind reliable, scalable, and maintainable systems
+PB  - O'Reilly Media
+PY  - 2017
+CY  - Sebastopol, CA
+SN  - 978-1449373320
+ER  - 
+
+TY  - BOOK
+AU  - Richards, Mark
+AU  - Ford, Neal
+TI  - Fundamentals of software architecture: An engineering approach
+PB  - O'Reilly Media
+PY  - 2020
+CY  - Sebastopol, CA
+SN  - 978-1492043454
+ER  - 
+
+TY  - ELEC
+AU  - Grafana Labs
+TI  - k6 documentation: Load testing for engineering teams
+PY  - 2025
+UR  - https://grafana.com/docs/k6/latest/
+ER  - 

@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMRS E-Prescription — Rumah Sakit Bhumi Waras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* RS Bhumi Waras Brand Tokens (Dominant White 60% / Navy 20% / Teal 12% / Lime 8%) */
+      --bw-white: #FFFFFF;
+      --bw-surface-soft: #F7FAFC;
+      --bw-surface-mint: #F3FBF4;
+      --bw-navy: #004080;
+      --bw-navy-hover: #003163;
+      --bw-teal: #43A88B;
+      --bw-teal-soft: #E9F6F2;
+      --bw-lime: #ADE88B;
+      --bw-border: #E2E8F0;
+      --bw-text: #004080;
+      --bw-text-muted: #475569;
+      --bw-danger: #B91C1C;
+      --bw-danger-bg: #FEF2F2;
+      --font-heading: 'Montserrat', Arial, sans-serif;
+      --font-body: 'Inter', Arial, sans-serif;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bw-white);
+      color: var(--bw-text);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Navigation Bar (Dominant White + Clear Logo Space) */
+    .topbar {
+      background: var(--bw-white);
+      border-bottom: 1px solid var(--bw-border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 4px 8px;
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--bw-navy);
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--bw-teal);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .platform-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--bw-border);
+      background: var(--bw-white);
+      color: var(--bw-navy);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--bw-surface-soft);
+      border-color: var(--bw-teal);
+    }
+
+    .tab-btn.active {
+      background: var(--bw-navy);
+      color: var(--bw-white);
+      border-color: var(--bw-navy);
+    }
+
+    .auth-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bw-teal-soft);
+      color: var(--bw-navy);
+      border: 1px solid #C6EAE0;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--bw-teal);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+      background: var(--bw-white);
+    }
+
+    .hero-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--bw-teal-soft);
+    }
+
+    .hero-strip h2 {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--bw-navy);
+    }
+
+    .hero-strip p {
+      font-size: 13.5px;
+      color: var(--bw-text-muted);
+      margin-top: 4px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bw-white);
+      border: 1px solid var(--bw-border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--bw-text-muted);
+    }
+
+    .kpi-value {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--bw-navy);
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bw-lime);
+      color: var(--bw-navy);
+    }
+
+    /* Views */
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bw-white);
+      border: 1px solid var(--bw-border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--bw-border);
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--bw-navy);
+    }
+
+    .badge-teal {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bw-teal-soft);
+      color: var(--bw-navy);
+    }
+
+    .badge-lime {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bw-lime);
+      color: var(--bw-navy);
+    }
+
+    .badge-warn {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--bw-navy);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--bw-border);
+      border-radius: var(--radius-sm);
+      background: var(--bw-white);
+      color: var(--bw-navy);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid var(--bw-teal);
+      border-color: var(--bw-teal);
+    }
+
+    .btn-primary {
+      background: var(--bw-navy);
+      color: var(--bw-white);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 18px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover { background: var(--bw-navy-hover); }
+
+    .btn-secondary {
+      background: var(--bw-white);
+      color: var(--bw-teal);
+      border: 1.5px solid var(--bw-teal);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: var(--bw-teal-soft); }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--bw-surface-soft);
+      color: var(--bw-navy);
+      font-weight: 600;
+      border-bottom: 1px solid var(--bw-border);
+    }
+
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--bw-border);
+      color: var(--bw-text-muted);
+    }
+
+    td strong { color: var(--bw-navy); }
+
+    /* Alert Toast */
+    .notice {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .notice.show { display: block; }
+    .notice.ok {
+      background: var(--bw-surface-mint);
+      border-left: 4px solid var(--bw-teal);
+      color: var(--bw-navy);
+    }
+    .notice.err {
+      background: var(--bw-danger-bg);
+      border-left: 4px solid var(--bw-danger);
+      color: var(--bw-danger);
+    }
+
+    /* Mobile Frame Preview */
+    .mobile-stage {
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+    }
+
+    .phone-frame {
+      width: 375px;
+      background: var(--bw-white);
+      border: 8px solid var(--bw-navy);
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 64, 128, 0.12);
+    }
+
+    .phone-notch {
+      height: 24px;
+      background: var(--bw-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bw-white);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .phone-body {
+      padding: 16px;
+      background: var(--bw-white);
+      min-height: 540px;
+    }
+
+    .phone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--bw-border);
+      margin-bottom: 14px;
+    }
+
+    .rx-item-card {
+      background: var(--bw-surface-soft);
+      border: 1px solid var(--bw-border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .arch-note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--bw-surface-soft);
+      border: 1px dashed var(--bw-teal);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      color: var(--bw-text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand-lockup">
+      <!-- Vector SVG Concept Logo RS Bhumi Waras -->
+      <svg width="44" height="44" viewBox="0 0 64 64" fill="none" aria-label="Logo RS Bhumi Waras">
+        <path d="M26 10C26 7.8 27.8 6 30 6H34C36.2 6 38 7.8 38 10V22H50C52.2 22 54 23.8 54 26V30C54 32.2 52.2 34 50 34H38V44H26V34H14C11.8 34 10 32.2 10 30V26C10 23.8 11.8 22 14 22H26V10Z" fill="#004080"/>
+        <circle cx="38" cy="18" r="3.5" fill="#FFFFFF"/>
+        <path d="M22 46C28 33 38 24 51 23C47 35 38 44 26 48L22 46Z" fill="#43A88B"/>
+        <path d="M26 44C28 36 33 29 41 25C36 34 32 41 26 44Z" fill="#ADE88B"/>
+        <path d="M12 42C13 49 20 55 28 56C25 51 20 47 12 42Z" fill="#43A88B"/>
+        <path d="M52 42C51 49 44 55 36 56C39 51 44 47 52 42Z" fill="#43A88B"/>
+      </svg>
+      <div class="brand-text">
+        <h1>RUMAH SAKIT BHUMI WARAS</h1>
+        <span>SIMRS E-Prescription • Peduli, Melayani, Menyehatkan</span>
+      </div>
+    </div>
+
+    <nav class="platform-tabs" aria-label="Pilih Modul">
+      <button class="tab-btn active" onclick="switchTab('dokter', this)">Web: Dokter</button>
+      <button class="tab-btn" onclick="switchTab('farmasi', this)">Web: Farmasi (Anti Over-Dispensing)</button>
+      <button class="tab-btn" onclick="switchTab('billing', this)">Web: Billing (Decoupled)</button>
+      <button class="tab-btn" onclick="switchTab('mobile', this)">Mobile App: Dokter</button>
+    </nav>
+
+    <div class="auth-pill">
+      <span class="dot-live"></span>
+      <span>JWT + RBAC Aktif</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-strip">
+      <div>
+        <h2>Simulasi Multi-Platform SIMRS &amp; <em>E-Prescription</em></h2>
+        <p>Menggunakan palet dominan putih (White 60%, Deep Navy 20%, Teal 12%, Lime Green 8%) serta arsitektur modular Facade, Repository, dan Observer.</p>
+      </div>
+      <span class="badge-teal">Target NFR: 300+ RPS • Latency &le; 1.5s</span>
+    </div>
+
+    <!-- Real-time State KPI -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Stok Amoxicillin 500mg</div>
+        <div class="kpi-value" id="kpi-amx">25 Strip</div>
+        <span class="kpi-sub">Atomic Lock Aktif</span>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Stok Paracetamol 500mg</div>
+        <div class="kpi-value" id="kpi-pcm">40 Strip</div>
+        <span class="kpi-sub">Stok Aman</span>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Antrean Resep Farmasi</div>
+        <div class="kpi-value" id="kpi-pending">1 Resep</div>
+        <span class="kpi-sub">Real-time Queue</span>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Tagihan Terbit (Observer)</div>
+        <div class="kpi-value" id="kpi-invoices">0 Tagihan</div>
+        <span class="kpi-sub">Terisolasi dari DB Stok</span>
+      </div>
+    </section>
+
+    <!-- PANEL 1: WEB DOKTER -->
+    <section id="panel-dokter" class="view-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Buat <em>E-Prescription</em> (Portal Dokter)</span>
+            <span class="badge-teal">FR-01 • ROLE_DOCTOR</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="doc-patient">ID &amp; Nama Pasien</label>
+              <input id="doc-patient" type="text" value="PAT-1045 — Siti Rahmawati" />
+            </div>
+            <div class="form-group">
+              <label for="doc-poli">Poliklinik</label>
+              <input id="doc-poli" type="text" value="Poli Penyakit Dalam" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="doc-med">Pilih Obat</label>
+              <select id="doc-med">
+                <option value="OBT-AMX-500">OBT-AMX-500 — Amoxicillin 500mg (Rp 2.500/strip)</option>
+                <option value="OBT-PCM-500">OBT-PCM-500 — Paracetamol 500mg (Rp 1.500/strip)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="doc-qty">Jumlah (Strip)</label>
+              <input id="doc-qty" type="number" min="1" max="50" value="10" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="doc-dosage">Aturan Pakai</label>
+            <input id="doc-dosage" type="text" value="3 x 1 sehari sesudah makan" />
+          </div>
+          <button class="btn-primary" onclick="createPrescription()">Kirim Resep ke Farmasi</button>
+          <div id="doc-notice" class="notice"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Arsitektur Alur Data (Parnas)</span>
+            <span class="badge-lime">Facade Pattern</span>
+          </div>
+          <p style="font-size:13.5px; color:var(--bw-text-muted);">
+            Saat Dokter menekan tombol <strong>Kirim Resep ke Farmasi</strong>, klien Web maupun Mobile hanya memanggil satu antarmuka terpadu <code>EPrescriptionFacade</code> dengan <code>idempotency_key</code> unik.
+          </p>
+          <div class="arch-note">
+            <strong>Perlindungan Ganda:</strong> Jika koneksi lambat dan dokter menekan kirim dua kali, <em>idempotency key</em> mencegah resep tercatat ganda.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: WEB FARMASI -->
+    <section id="panel-farmasi" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Antrean Penebusan Resep &amp; Potong Stok Atomik</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="badge-teal">FR-02 • ROLE_PHARMACIST</span>
+            <button class="btn-secondary" onclick="simulateConcurrentDispense()">Simulasi 2 Request Bersamaan (Uji Lock)</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID Resep</th>
+              <th>Pasien</th>
+              <th>Obat &amp; Qty</th>
+              <th>Status</th>
+              <th>Aksi Apoteker</th>
+            </tr>
+          </thead>
+          <tbody id="pharmacy-tbody"></tbody>
+        </table>
+        <div id="pharm-notice" class="notice"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: WEB BILLING -->
+    <section id="panel-billing" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Daftar Tagihan Pasien (Modul <em>Billing</em> Terpisah)</span>
+          <span class="badge-lime">FR-03 • Observer Pattern</span>
+        </div>
+        <p style="font-size:13px; color:var(--bw-text-muted); margin-bottom:14px;">
+          Modul ini <strong>tidak mengakses tabel stok obat</strong> secara langsung. Tagihan di bawah otomatis muncul karena <code>BillingService</code> menerima kontrak <code>BillingDTO</code> dari <code>DomainEventBus</code> setelah apoteker selesai memotong stok.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>ID Invoice</th>
+              <th>ID Resep</th>
+              <th>Pasien</th>
+              <th>Item Obat (DTO)</th>
+              <th>Total Tagihan</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="billing-tbody">
+            <tr><td colspan="6" style="text-align:center;">Belum ada tagihan. Silakan proses resep di tab Farmasi.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PANEL 4: MOBILE APP PREVIEW -->
+    <section id="panel-mobile" class="view-panel">
+      <div class="grid-2">
+        <div class="mobile-stage">
+          <div class="phone-frame">
+            <div class="phone-notch">RS BHUMI WARAS • MOBILE</div>
+            <div class="phone-body">
+              <div class="phone-header">
+                <div>
+                  <div style="font-family:var(--font-heading); font-size:13px; font-weight:700; color:var(--bw-navy);">E-Prescription Mobile</div>
+                  <div style="font-size:11px; color:var(--bw-teal);">dr. Andi Pratama • Poli Dalam</div>
+                </div>
+                <span class="badge-lime">Online</span>
+              </div>
+
+              <div class="form-group">
+                <label for="mob-patient">Pasien</label>
+                <input id="mob-patient" type="text" value="PAT-2088 — Budi Santoso" />
+              </div>
+
+              <div class="rx-item-card">
+                <div style="font-size:12px; font-weight:700; color:var(--bw-navy);">Amoxicillin 500mg</div>
+                <div style="font-size:11.5px; color:var(--bw-text-muted); margin-top:2px;">10 Strip • 3x1 sesudah makan</div>
+              </div>
+
+              <button class="btn-primary" style="width:100%;" onclick="sendMobilePrescription()">Kirim Resep dari Mobile</button>
+              <div id="mob-notice" class="notice"></div>
+
+              <div class="arch-note" style="margin-top:18px;">
+                Tampilan Mobile memakai token warna dan endpoint REST API yang sama persis dengan versi Web melalui <code>APIGateway</code>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Panduan Replikasi ke Figma (Multi-Platform)</span>
+            <span class="badge-teal">Dominan Putih 60%</span>
+          </div>
+          <ul style="padding-left:18px; font-size:13.5px; color:var(--bw-text-muted); display:grid; gap:10px;">
+            <li><strong>Frame Desktop (1440x900):</strong> Gunakan latar <code>#FFFFFF</code>, topbar putih dengan logo RS Bhumi Waras (*clear space* setinggi huruf B), dan kartu berborder <code>#E2E8F0</code>.</li>
+            <li><strong>Frame Mobile (375x812):</strong> Tampilkan alur cepat Dokter mengirim <em>E-Prescription</em> dengan tombol primer <code>#004080</code> dan status badge <code>#ADE88B</code>.</li>
+            <li><strong>Kontras Teks:</strong> Semua teks di atas badge <code>#ADE88B</code> wajib memakai <code>#004080</code> agar terbaca jelas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      stock: {
+        'OBT-AMX-500': { name: 'Amoxicillin 500mg', qty: 25, price: 2500 },
+        'OBT-PCM-500': { name: 'Paracetamol 500mg', qty: 40, price: 1500 }
+      },
+      prescriptions: [
+        { id: 'RX-2026-001', patient: 'PAT-1045 — Siti Rahmawati', medCode: 'OBT-AMX-500', qty: 10, status: 'PENDING_DISPENSE' }
+      ],
+      invoices: [],
+      rxCounter: 2,
+      invCounter: 1
+    };
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + name).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function renderAll() {
+      document.getElementById('kpi-amx').textContent = state.stock['OBT-AMX-500'].qty + ' Strip';
+      document.getElementById('kpi-pcm').textContent = state.stock['OBT-PCM-500'].qty + ' Strip';
+      const pending = state.prescriptions.filter(r => r.status === 'PENDING_DISPENSE').length;
+      document.getElementById('kpi-pending').textContent = pending + ' Resep';
+      document.getElementById('kpi-invoices').textContent = state.invoices.length + ' Tagihan';
+
+      const pharmBody = document.getElementById('pharmacy-tbody');
+      pharmBody.innerHTML = state.prescriptions.map(rx => {
+        const med = state.stock[rx.medCode];
+        const badge = rx.status === 'DISPENSED'
+          ? '<span class="badge-lime">DISPENSED</span>'
+          : '<span class="badge-warn">PENDING_DISPENSE</span>';
+        const btn = rx.status === 'DISPENSED'
+          ? '<span style="font-size:12px; color:#43A88B; font-weight:600;">Selesai</span>'
+          : `<button class="btn-primary" style="padding:7px 12px; font-size:12px;" onclick="dispenseRx('${rx.id}')">Proses &amp; Potong Stok</button>`;
+        return `<tr>
+          <td><strong>${rx.id}</strong></td>
+          <td>${rx.patient}</td>
+          <td>${med.name} (${rx.qty} strip)</td>
+          <td>${badge}</td>
+          <td>${btn}</td>
+        </tr>`;
+      }).join('');
+
+      const billBody = document.getElementById('billing-tbody');
+      if (state.invoices.length > 0) {
+        billBody.innerHTML = state.invoices.map(inv => `
+          <tr>
+            <td><strong>${inv.id}</strong></td>
+            <td>${inv.rxId}</td>
+            <td>${inv.patient}</td>
+            <td>${inv.itemText}</td>
+            <td><strong>Rp ${inv.total.toLocaleString('id-ID')}</strong></td>
+            <td><span class="badge-lime">INVOICE_CREATED</span></td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function showNotice(elId, type, msg) {
+      const el = document.getElementById(elId);
+      el.className = `notice show ${type}`;
+      el.textContent = msg;
+    }
+
+    function createPrescription() {
+      const patient = document.getElementById('doc-patient').value.trim();
+      const medCode = document.getElementById('doc-med').value;
+      const qty = parseInt(document.getElementById('doc-qty').value, 10) || 1;
+      const id = `RX-2026-00${state.rxCounter++}`;
+      state.prescriptions.unshift({ id, patient, medCode, qty, status: 'PENDING_DISPENSE' });
+      renderAll();
+      showNotice('doc-notice', 'ok', `Resep ${id} berhasil dikirim ke unit farmasi RS Bhumi Waras.`);
+    }
+
+    function sendMobilePrescription() {
+      const patient = document.getElementById('mob-patient').value.trim();
+      const id = `RX-2026-00${state.rxCounter++}`;
+      state.prescriptions.unshift({ id, patient, medCode: 'OBT-AMX-500', qty: 10, status: 'PENDING_DISPENSE' });
+      renderAll();
+      showNotice('mob-notice', 'ok', `Resep ${id} terkirim dari Mobile App ke antrean farmasi.`);
+    }
+
+    function dispenseRx(rxId) {
+      const rx = state.prescriptions.find(r => r.id === rxId);
+      if (!rx || rx.status === 'DISPENSED') {
+        showNotice('pharm-notice', 'err', `409 Conflict: Resep ${rxId} sudah diproses sebelumnya (anti over-dispensing).`);
+        return false;
+      }
+      const med = state.stock[rx.medCode];
+      if (med.qty < rx.qty) {
+        showNotice('pharm-notice', 'err', `409 Conflict: Stok ${med.name} tidak mencukupi (tersisa ${med.qty} strip).`);
+        return false;
+      }
+      med.qty -= rx.qty;
+      rx.status = 'DISPENSED';
+
+      // Observer pattern: kirim BillingDTO terpisah ke modul Billing
+      const invId = `INV-BW-00${state.invCounter++}`;
+      state.invoices.unshift({
+        id: invId,
+        rxId: rx.id,
+        patient: rx.patient,
+        itemText: `${med.name} x ${rx.qty}`,
+        total: med.price * rx.qty
+      });
+
+      renderAll();
+      showNotice('pharm-notice', 'ok', `200 OK: Resep ${rxId} dipotong atomik. Event dikirim ke Billing (${invId}).`);
+      return true;
+    }
+
+    function simulateConcurrentDispense() {
+      const pending = state.prescriptions.find(r => r.status === 'PENDING_DISPENSE');
+      if (!pending) {
+        showNotice('pharm-notice', 'err', 'Tidak ada resep berstatus PENDING_DISPENSE untuk disimulasikan. Buat resep dulu di tab Dokter.');
+        return;
+      }
+      // Request 1 & Request 2 datang bersamaan pada resep yang sama
+      const r1 = dispenseRx(pending.id);
+      const r2 = dispenseRx(pending.id);
+      if (r1 && !r2) {
+        showNotice('pharm-notice', 'ok', `Uji Konkuren Sukses! Request #1 berhasil (200 OK), Request #2 ditolak (409 Conflict) — 0 over-dispensing.`);
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

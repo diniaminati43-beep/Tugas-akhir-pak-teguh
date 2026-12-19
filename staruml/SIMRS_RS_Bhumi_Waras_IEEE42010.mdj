@@ -1,0 +1,887 @@
+{
+  "_type": "Project",
+  "_id": "BW_PROJ_1",
+  "name": "SIMRS RS Bhumi Waras — IEEE 42010 & Parnas",
+  "author": "Dini Aminati Dewi, Vina Ariyanti, Muhammad Dani Prasetya, Muhammad Hanif Abdillah",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "BW_MODEL_2",
+      "_parent": {
+        "$ref": "BW_PROJ_1"
+      },
+      "name": "SIMRS E-Prescription Model",
+      "ownedElements": [
+        {
+          "_type": "UMLUseCaseDiagram",
+          "_id": "BW_UCD_3",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "01 Use Case Diagram — SIMRS RS Bhumi Waras",
+          "ownedViews": [
+            {
+              "_type": "UMLActorView",
+              "_id": "BW_V_48",
+              "_parent": {
+                "$ref": "BW_UCD_3"
+              },
+              "model": {
+                "$ref": "BW_ACT_4"
+              },
+              "left": 60,
+              "top": 110,
+              "width": 72,
+              "height": 92
+            },
+            {
+              "_type": "UMLActorView",
+              "_id": "BW_V_49",
+              "_parent": {
+                "$ref": "BW_UCD_3"
+              },
+              "model": {
+                "$ref": "BW_ACT_5"
+              },
+              "left": 60,
+              "top": 290,
+              "width": 72,
+              "height": 92
+            },
+            {
+              "_type": "UMLActorView",
+              "_id": "BW_V_50",
+              "_parent": {
+                "$ref": "BW_UCD_3"
+              },
+              "model": {
+                "$ref": "BW_ACT_6"
+              },
+              "left": 680,
+              "top": 110,
+              "width": 72,
+              "height": 92
+            },
+            {
+              "_type": "UMLActorView",
+              "_id": "BW_V_51",
+              "_parent": {
+                "$ref": "BW_UCD_3"
+              },
+              "model": {
+                "$ref": "BW_ACT_7"
+              },
+              "left": 680,
+              "top": 290,
+              "width": 72,
+              "height": 92
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "BW_V_52",
+              "_parent": {
+                "$ref": "BW_UCD_3"
+              },
+              "model": {
+                "$ref": "BW_UC_8"
+              },
+              "left": 260,
+              "top": 40,
+              "width": 280,
+              "height": 48
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "BW_V_53",
+              "_parent": {
+                "$ref": "BW_UCD_3"
+              },
+              "model": {
+                "$ref": "BW_UC_9"
+              },
+              "left": 260,
+              "top": 118,
+              "width": 280,
+              "height": 48
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "BW_V_54",
+              "_parent": {
+                "$ref": "BW_UCD_3"
+              },
+              "model": {
+                "$ref": "BW_UC_10"
+              },
+              "left": 260,
+              "top": 196,
+              "width": 280,
+              "height": 48
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "BW_V_55",
+              "_parent": {
+                "$ref": "BW_UCD_3"
+              },
+              "model": {
+                "$ref": "BW_UC_11"
+              },
+              "left": 260,
+              "top": 274,
+              "width": 280,
+              "height": 48
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "BW_V_56",
+              "_parent": {
+                "$ref": "BW_UCD_3"
+              },
+              "model": {
+                "$ref": "BW_UC_12"
+              },
+              "left": 260,
+              "top": 352,
+              "width": 280,
+              "height": 48
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "BW_V_57",
+              "_parent": {
+                "$ref": "BW_UCD_3"
+              },
+              "model": {
+                "$ref": "BW_UC_13"
+              },
+              "left": 260,
+              "top": 430,
+              "width": 280,
+              "height": 48
+            }
+          ]
+        },
+        {
+          "_type": "UMLComponentDiagram",
+          "_id": "BW_CMPD_14",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "02 Component Diagram — IEEE 42010 & Parnas",
+          "ownedViews": [
+            {
+              "_type": "UMLComponentView",
+              "_id": "BW_V_58",
+              "_parent": {
+                "$ref": "BW_CMPD_14"
+              },
+              "model": {
+                "$ref": "BW_CMP_20"
+              },
+              "left": 60,
+              "top": 40,
+              "width": 170,
+              "height": 56
+            },
+            {
+              "_type": "UMLComponentView",
+              "_id": "BW_V_59",
+              "_parent": {
+                "$ref": "BW_CMPD_14"
+              },
+              "model": {
+                "$ref": "BW_CMP_21"
+              },
+              "left": 60,
+              "top": 120,
+              "width": 170,
+              "height": 56
+            },
+            {
+              "_type": "UMLComponentView",
+              "_id": "BW_V_60",
+              "_parent": {
+                "$ref": "BW_CMPD_14"
+              },
+              "model": {
+                "$ref": "BW_CMP_22"
+              },
+              "left": 290,
+              "top": 80,
+              "width": 190,
+              "height": 60
+            },
+            {
+              "_type": "UMLComponentView",
+              "_id": "BW_V_61",
+              "_parent": {
+                "$ref": "BW_CMPD_14"
+              },
+              "model": {
+                "$ref": "BW_CMP_23"
+              },
+              "left": 540,
+              "top": 80,
+              "width": 210,
+              "height": 60
+            },
+            {
+              "_type": "UMLComponentView",
+              "_id": "BW_V_62",
+              "_parent": {
+                "$ref": "BW_CMPD_14"
+              },
+              "model": {
+                "$ref": "BW_CMP_24"
+              },
+              "left": 290,
+              "top": 220,
+              "width": 200,
+              "height": 64
+            },
+            {
+              "_type": "UMLComponentView",
+              "_id": "BW_V_63",
+              "_parent": {
+                "$ref": "BW_CMPD_14"
+              },
+              "model": {
+                "$ref": "BW_CMP_25"
+              },
+              "left": 540,
+              "top": 220,
+              "width": 200,
+              "height": 64
+            },
+            {
+              "_type": "UMLComponentView",
+              "_id": "BW_V_64",
+              "_parent": {
+                "$ref": "BW_CMPD_14"
+              },
+              "model": {
+                "$ref": "BW_CMP_26"
+              },
+              "left": 800,
+              "top": 220,
+              "width": 200,
+              "height": 64
+            },
+            {
+              "_type": "UMLComponentView",
+              "_id": "BW_V_65",
+              "_parent": {
+                "$ref": "BW_CMPD_14"
+              },
+              "model": {
+                "$ref": "BW_CMP_27"
+              },
+              "left": 540,
+              "top": 380,
+              "width": 210,
+              "height": 64
+            },
+            {
+              "_type": "UMLComponentView",
+              "_id": "BW_V_66",
+              "_parent": {
+                "$ref": "BW_CMPD_14"
+              },
+              "model": {
+                "$ref": "BW_CMP_28"
+              },
+              "left": 800,
+              "top": 380,
+              "width": 200,
+              "height": 64
+            },
+            {
+              "_type": "UMLInterfaceView",
+              "_id": "BW_V_67",
+              "_parent": {
+                "$ref": "BW_CMPD_14"
+              },
+              "model": {
+                "$ref": "BW_INTF_15"
+              },
+              "left": 495,
+              "top": 160,
+              "width": 120,
+              "height": 32
+            },
+            {
+              "_type": "UMLInterfaceView",
+              "_id": "BW_V_68",
+              "_parent": {
+                "$ref": "BW_CMPD_14"
+              },
+              "model": {
+                "$ref": "BW_INTF_16"
+              },
+              "left": 330,
+              "top": 165,
+              "width": 120,
+              "height": 32
+            },
+            {
+              "_type": "UMLInterfaceView",
+              "_id": "BW_V_69",
+              "_parent": {
+                "$ref": "BW_CMPD_14"
+              },
+              "model": {
+                "$ref": "BW_INTF_17"
+              },
+              "left": 580,
+              "top": 165,
+              "width": 120,
+              "height": 32
+            },
+            {
+              "_type": "UMLInterfaceView",
+              "_id": "BW_V_70",
+              "_parent": {
+                "$ref": "BW_CMPD_14"
+              },
+              "model": {
+                "$ref": "BW_INTF_18"
+              },
+              "left": 585,
+              "top": 320,
+              "width": 120,
+              "height": 32
+            },
+            {
+              "_type": "UMLInterfaceView",
+              "_id": "BW_V_71",
+              "_parent": {
+                "$ref": "BW_CMPD_14"
+              },
+              "model": {
+                "$ref": "BW_INTF_19"
+              },
+              "left": 840,
+              "top": 320,
+              "width": 120,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "_type": "UMLDeploymentDiagram",
+          "_id": "BW_DEPD_42",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "03 Deployment Diagram — 5000 Concurrent Users",
+          "ownedViews": [
+            {
+              "_type": "UMLNodeView",
+              "_id": "BW_V_72",
+              "_parent": {
+                "$ref": "BW_DEPD_42"
+              },
+              "model": {
+                "$ref": "BW_NODE_43"
+              },
+              "left": 60,
+              "top": 140,
+              "width": 185,
+              "height": 95
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "BW_V_73",
+              "_parent": {
+                "$ref": "BW_DEPD_42"
+              },
+              "model": {
+                "$ref": "BW_NODE_44"
+              },
+              "left": 270,
+              "top": 140,
+              "width": 185,
+              "height": 95
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "BW_V_74",
+              "_parent": {
+                "$ref": "BW_DEPD_42"
+              },
+              "model": {
+                "$ref": "BW_NODE_45"
+              },
+              "left": 480,
+              "top": 140,
+              "width": 185,
+              "height": 95
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "BW_V_75",
+              "_parent": {
+                "$ref": "BW_DEPD_42"
+              },
+              "model": {
+                "$ref": "BW_NODE_46"
+              },
+              "left": 690,
+              "top": 80,
+              "width": 185,
+              "height": 95
+            },
+            {
+              "_type": "UMLNodeView",
+              "_id": "BW_V_76",
+              "_parent": {
+                "$ref": "BW_DEPD_42"
+              },
+              "model": {
+                "$ref": "BW_NODE_47"
+              },
+              "left": 900,
+              "top": 230,
+              "width": 185,
+              "height": 95
+            }
+          ]
+        },
+        {
+          "_type": "UMLActor",
+          "_id": "BW_ACT_4",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "Dokter"
+        },
+        {
+          "_type": "UMLActor",
+          "_id": "BW_ACT_5",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "Apoteker"
+        },
+        {
+          "_type": "UMLActor",
+          "_id": "BW_ACT_6",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "Petugas Billing"
+        },
+        {
+          "_type": "UMLActor",
+          "_id": "BW_ACT_7",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "Admin Sistem"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "BW_UC_8",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "UC-00: Auth OAuth2 / JWT"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "BW_UC_9",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "UC-01: Buat & Kirim E-Prescription"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "BW_UC_10",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "UC-02: Cek Ketersediaan Stok Obat"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "BW_UC_11",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "UC-03: Dispensing Atomik (Anti Over-Dispensing)"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "BW_UC_12",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "UC-04: Sinkronisasi Tagihan (BillingDTO)"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "BW_UC_13",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "UC-05: Kelola Master Data & Stok"
+        },
+        {
+          "_type": "UMLInterface",
+          "_id": "BW_INTF_15",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "IEPrescriptionAPI"
+        },
+        {
+          "_type": "UMLInterface",
+          "_id": "BW_INTF_16",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "IPrescriptionService"
+        },
+        {
+          "_type": "UMLInterface",
+          "_id": "BW_INTF_17",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "IInventoryService"
+        },
+        {
+          "_type": "UMLInterface",
+          "_id": "BW_INTF_18",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "IInventoryRepo"
+        },
+        {
+          "_type": "UMLInterface",
+          "_id": "BW_INTF_19",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "IBillingObserver"
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "BW_CMP_20",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "WebPortalRS",
+          "stereotype": "client",
+          "ownedElements": [
+            {
+              "_type": "UMLDependency",
+              "_id": "BW_DEP_34",
+              "_parent": {
+                "$ref": "BW_CMP_20"
+              },
+              "source": {
+                "$ref": "BW_CMP_20"
+              },
+              "target": {
+                "$ref": "BW_CMP_22"
+              }
+            }
+          ]
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "BW_CMP_21",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "MobileAppRS",
+          "stereotype": "client",
+          "ownedElements": [
+            {
+              "_type": "UMLDependency",
+              "_id": "BW_DEP_35",
+              "_parent": {
+                "$ref": "BW_CMP_21"
+              },
+              "source": {
+                "$ref": "BW_CMP_21"
+              },
+              "target": {
+                "$ref": "BW_CMP_22"
+              }
+            }
+          ]
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "BW_CMP_22",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "APIGateway_JWT",
+          "stereotype": "security",
+          "ownedElements": [
+            {
+              "_type": "UMLDependency",
+              "_id": "BW_DEP_36",
+              "_parent": {
+                "$ref": "BW_CMP_22"
+              },
+              "source": {
+                "$ref": "BW_CMP_22"
+              },
+              "target": {
+                "$ref": "BW_INTF_15"
+              }
+            }
+          ]
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "BW_CMP_23",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "EPrescriptionFacade",
+          "stereotype": "Facade",
+          "ownedElements": [
+            {
+              "_type": "UMLInterfaceRealization",
+              "_id": "BW_REL_29",
+              "_parent": {
+                "$ref": "BW_CMP_23"
+              },
+              "source": {
+                "$ref": "BW_CMP_23"
+              },
+              "target": {
+                "$ref": "BW_INTF_15"
+              }
+            },
+            {
+              "_type": "UMLDependency",
+              "_id": "BW_DEP_37",
+              "_parent": {
+                "$ref": "BW_CMP_23"
+              },
+              "source": {
+                "$ref": "BW_CMP_23"
+              },
+              "target": {
+                "$ref": "BW_INTF_16"
+              }
+            },
+            {
+              "_type": "UMLDependency",
+              "_id": "BW_DEP_38",
+              "_parent": {
+                "$ref": "BW_CMP_23"
+              },
+              "source": {
+                "$ref": "BW_CMP_23"
+              },
+              "target": {
+                "$ref": "BW_INTF_17"
+              }
+            }
+          ]
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "BW_CMP_24",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "PrescriptionService",
+          "stereotype": "service",
+          "ownedElements": [
+            {
+              "_type": "UMLInterfaceRealization",
+              "_id": "BW_REL_30",
+              "_parent": {
+                "$ref": "BW_CMP_24"
+              },
+              "source": {
+                "$ref": "BW_CMP_24"
+              },
+              "target": {
+                "$ref": "BW_INTF_16"
+              }
+            }
+          ]
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "BW_CMP_25",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "InventoryService",
+          "stereotype": "AtomicLock",
+          "ownedElements": [
+            {
+              "_type": "UMLInterfaceRealization",
+              "_id": "BW_REL_31",
+              "_parent": {
+                "$ref": "BW_CMP_25"
+              },
+              "source": {
+                "$ref": "BW_CMP_25"
+              },
+              "target": {
+                "$ref": "BW_INTF_17"
+              }
+            },
+            {
+              "_type": "UMLDependency",
+              "_id": "BW_DEP_39",
+              "_parent": {
+                "$ref": "BW_CMP_25"
+              },
+              "source": {
+                "$ref": "BW_CMP_25"
+              },
+              "target": {
+                "$ref": "BW_INTF_18"
+              }
+            },
+            {
+              "_type": "UMLDependency",
+              "_id": "BW_DEP_40",
+              "_parent": {
+                "$ref": "BW_CMP_25"
+              },
+              "source": {
+                "$ref": "BW_CMP_25"
+              },
+              "target": {
+                "$ref": "BW_CMP_26"
+              }
+            }
+          ]
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "BW_CMP_26",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "DomainEventBus",
+          "stereotype": "Observer",
+          "ownedElements": [
+            {
+              "_type": "UMLDependency",
+              "_id": "BW_DEP_41",
+              "_parent": {
+                "$ref": "BW_CMP_26"
+              },
+              "source": {
+                "$ref": "BW_CMP_26"
+              },
+              "target": {
+                "$ref": "BW_INTF_19"
+              }
+            }
+          ]
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "BW_CMP_27",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "InventoryRepository",
+          "stereotype": "Repository",
+          "ownedElements": [
+            {
+              "_type": "UMLInterfaceRealization",
+              "_id": "BW_REL_32",
+              "_parent": {
+                "$ref": "BW_CMP_27"
+              },
+              "source": {
+                "$ref": "BW_CMP_27"
+              },
+              "target": {
+                "$ref": "BW_INTF_18"
+              }
+            }
+          ]
+        },
+        {
+          "_type": "UMLComponent",
+          "_id": "BW_CMP_28",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "BillingService",
+          "stereotype": "ObserverListener",
+          "ownedElements": [
+            {
+              "_type": "UMLInterfaceRealization",
+              "_id": "BW_REL_33",
+              "_parent": {
+                "$ref": "BW_CMP_28"
+              },
+              "source": {
+                "$ref": "BW_CMP_28"
+              },
+              "target": {
+                "$ref": "BW_INTF_19"
+              }
+            }
+          ]
+        },
+        {
+          "_type": "UMLNode",
+          "_id": "BW_NODE_43",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "Client Devices (Web & Mobile)",
+          "stereotype": "device"
+        },
+        {
+          "_type": "UMLNode",
+          "_id": "BW_NODE_44",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "Load Balancer & API Gateway (TLS/JWT)",
+          "stereotype": "server"
+        },
+        {
+          "_type": "UMLNode",
+          "_id": "BW_NODE_45",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "Stateless SIMRS API Cluster (Node 1..N)",
+          "stereotype": "executionEnvironment"
+        },
+        {
+          "_type": "UMLNode",
+          "_id": "BW_NODE_46",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "Redis Cluster (Atomic Lock & Cache)",
+          "stereotype": "database"
+        },
+        {
+          "_type": "UMLNode",
+          "_id": "BW_NODE_47",
+          "_parent": {
+            "$ref": "BW_MODEL_2"
+          },
+          "name": "Primary & Read Replica DB",
+          "stereotype": "database"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "simrs-bhumi-waras-poc",
+  "version": "1.0.0",
+  "description": "Minimal Backend + PoC E-Prescription SIMRS RS Bhumi Waras (Facade, Repository, Observer & Parnas Modularity)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js"
+  },
+  "author": "Kelompok PjBL ADPL UNISNU Jepara",
+  "license": "MIT"
+}

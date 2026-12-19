@@ -1,0 +1,13 @@
+{
+  "name": "hms-bhumi-waras",
+  "version": "1.0.0",
+  "description": "Hospital Management System (HMS) — Rumah Sakit Bhumi Waras",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "test": "node test/smoke.test.js"
+  },
+  "author": "Tim Pengembangan HMS RS Bhumi Waras",
+  "license": "MIT"
+}

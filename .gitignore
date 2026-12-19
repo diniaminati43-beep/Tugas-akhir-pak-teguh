@@ -1,0 +1,8 @@
+node_modules/
+hms-bhumi-waras/data/*.sqlite
+hms-bhumi-waras/data/*.sqlite-wal
+hms-bhumi-waras/data/*.sqlite-shm
+~$*.docx
+*.tmp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUMAH SAKIT BHUMI WARAS — Hospital Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- LOADING INDICATOR -->
+  <div id="global-loader" class="loader-bar hidden"></div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- LOGIN PAGE -->
+  <section id="login-view" class="login-screen">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="brand-svg-box">
+          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-label="Logo RS Bhumi Waras">
+            <path d="M26 10C26 7.8 27.8 6 30 6H34C36.2 6 38 7.8 38 10V22H50C52.2 22 54 23.8 54 26V30C54 32.2 52.2 34 50 34H38V44H26V34H14C11.8 34 10 32.2 10 30V26C10 23.8 11.8 22 14 22H26V10Z" fill="#004080"/>
+            <circle cx="38" cy="18" r="3.5" fill="#FFFFFF"/>
+            <path d="M22 46C28 33 38 24 51 23C47 35 38 44 26 48L22 46Z" fill="#43A88B"/>
+            <path d="M26 44C28 36 33 29 41 25C36 34 32 41 26 44Z" fill="#ADE88B"/>
+            <path d="M12 42C13 49 20 55 28 56C25 51 20 47 12 42Z" fill="#43A88B"/>
+            <path d="M52 42C51 49 44 55 36 56C39 51 44 47 52 42Z" fill="#43A88B"/>
+          </svg>
+        </div>
+        <h1>RUMAH SAKIT BHUMI WARAS</h1>
+        <p class="subtitle">Bhumi Waras International Hospital • HMS</p>
+      </div>
+
+      <div class="lang-toggle-login">
+        <button type="button" class="chip-btn active" data-lang="id" onclick="setLanguage('id')">ID</button>
+        <button type="button" class="chip-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+      </div>
+
+      <form id="login-form" onsubmit="handleLoginSubmit(event)">
+        <div class="form-group">
+          <label for="login-identifier" data-i18n="login_identifier">Username atau Email</label>
+          <input id="login-identifier" type="text" placeholder="contoh: dokter atau andi.pratama@bhumiwaras.id" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="login-password" data-i18n="login_password">Kata Sandi</label>
+          <div class="password-wrap">
+            <input id="login-password" type="password" placeholder="Masukkan kata sandi" required autocomplete="current-password" />
+            <button type="button" class="eye-btn" id="toggle-pwd-btn" onclick="togglePasswordVisibility()" title="Tampilkan/Sembunyikan">👁</button>
+          </div>
+        </div>
+
+        <div class="login-actions-row">
+          <a href="#" class="text-link" onclick="openForgotPasswordModal(event)" data-i18n="forgot_password">Lupa Password?</a>
+          <span class="muted-small">RBAC • Encrypted • Audit Trail</span>
+        </div>
+
+        <button type="submit" class="btn-primary full-width" data-i18n="login_btn">Masuk ke Sistem HMS</button>
+      </form>
+
+      <div class="demo-roles-box">
+        <div class="demo-roles-title" data-i18n="demo_roles_title">Akses Cepat 9 Role Demo (Password: <code>bhumiwaras123</code>)</div>
+        <div class="demo-roles-grid">
+          <button type="button" class="role-pill" onclick="fillDemoRole('superadmin')">Super Admin</button>
+          <button type="button" class="role-pill" onclick="fillDemoRole('admin')">Admin</button>
+          <button type="button" class="role-pill" onclick="fillDemoRole('dokter')">Dokter</button>
+          <button type="button" class="role-pill" onclick="fillDemoRole('perawat')">Perawat</button>
+          <button type="button" class="role-pill" onclick="fillDemoRole('resepsionis')">Resepsionis</button>
+          <button type="button" class="role-pill" onclick="fillDemoRole('apoteker')">Apoteker</button>
+          <button type="button" class="role-pill" onclick="fillDemoRole('lab')">Petugas Lab</button>
+          <button type="button" class="role-pill" onclick="fillDemoRole('kasir')">Kasir</button>
+          <button type="button" class="role-pill" onclick="fillDemoRole('pasien')">Pasien</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+          <path d="M26 10C26 7.8 27.8 6 30 6H34C36.2 6 38 7.8 38 10V22H50C52.2 22 54 23.8 54 26V30C54 32.2 52.2 34 50 34H38V44H26V34H14C11.8 34 10 32.2 10 30V26C10 23.8 11.8 22 14 22H26V10Z" fill="#004080"/>
+          <circle cx="38" cy="18" r="3.5" fill="#FFFFFF"/>
+          <path d="M22 46C28 33 38 24 51 23C47 35 38 44 26 48L22 46Z" fill="#43A88B"/>
+          <path d="M26 44C28 36 33 29 41 25C36 34 32 41 26 44Z" fill="#ADE88B"/>
+          <path d="M12 42C13 49 20 55 28 56C25 51 20 47 12 42Z" fill="#43A88B"/>
+          <path d="M52 42C51 49 44 55 36 56C39 51 44 47 52 42Z" fill="#43A88B"/>
+        </svg>
+        <div>
+          <div class="sb-title">RS BHUMI WARAS</div>
+          <div class="sb-sub">International HMS</div>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="std-tag">Standar Kesiapan:</div>
+        <div class="std-pills">JCI • HL7 FHIR • SATUSEHAT • ISO 27001 • DICOM</div>
+      </div>
+    </aside>
+
+    <!-- MOBILE BACKDROP -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" onclick="toggleMobileSidebar(true)" aria-label="Buka Menu">☰</button>
+          <div class="global-search-box">
+            <span>🔍</span>
+            <input id="global-search" type="text" placeholder="Cari cepat di tabel aktif..." oninput="onGlobalSearch(this.value)" />
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="lang-switch">
+            <button type="button" class="chip-btn active" data-lang="id" onclick="setLanguage('id')">ID</button>
+            <button type="button" class="chip-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+          </div>
+
+          <div class="notif-wrap">
+            <button type="button" class="icon-btn" onclick="toggleNotifPopover()" aria-label="Notifikasi">
+              🔔 <span id="notif-dot" class="notif-count">0</span>
+            </button>
+            <div id="notif-popover" class="notif-popover hidden"></div>
+          </div>
+
+          <div class="user-chip">
+            <div class="avatar-circle" id="user-avatar">BW</div>
+            <div class="user-meta">
+              <strong id="user-fullname">Pengguna</strong>
+              <span id="user-rolename">Role</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn-outline-sm" onclick="handleLogout()" data-i18n="logout">Keluar</button>
+        </div>
+      </header>
+
+      <main id="page-content" class="page-content"></main>
+    </div>
+  </div>
+
+  <!-- REUSABLE MODAL -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modal-title">Judul Modal</h3>
+        <button type="button" class="icon-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE DOCUMENT CONTAINER (ONLY VISIBLE WHEN PRINTING) -->
+  <div id="print-area" class="print-only"></div>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

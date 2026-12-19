@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide Presentasi PjBL ADPL — SIMRS RS Bhumi Waras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --soft: #F7FAFC;
+      --navy: #004080;
+      --teal: #43A88B;
+      --lime: #ADE88B;
+      --border: #E2E8F0;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: #E2E8F0;
+      color: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .deck-stage {
+      width: 100%;
+      max-width: 1180px;
+      aspect-ratio: 16 / 9;
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 22px 50px rgba(0, 64, 128, 0.16);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .slide-topbar {
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--white);
+    }
+    .brand-mini { display: flex; align-items: center; gap: 10px; font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: 13px; color: var(--navy); }
+    .slide-tag { background: #E9F6F2; color: var(--navy); font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+
+    .slide { display: none; flex: 1; padding: 28px 36px; overflow-y: auto; flex-direction: column; justify-content: center; gap: 16px; }
+    .slide.active { display: flex; }
+
+    h1 { font-family: 'Montserrat', Arial, sans-serif; font-size: 28px; font-weight: 800; color: var(--navy); line-height: 1.25; }
+    h2 { font-family: 'Montserrat', Arial, sans-serif; font-size: 22px; font-weight: 700; color: var(--navy); }
+    p.lead { font-size: 15px; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+    .card { background: var(--soft); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+    .card-white { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+    .card h3 { font-family: 'Montserrat', Arial, sans-serif; font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .card p, .card li, .card-white p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .badge-lime { display: inline-block; background: var(--lime); color: var(--navy); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; }
+    .badge-teal { display: inline-block; background: #E9F6F2; color: var(--teal); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; }
+
+    .fig-img { max-width: 100%; max-height: 360px; object-fit: contain; border: 1px solid var(--border); border-radius: 10px; background: var(--white); padding: 6px; display: block; margin: 0 auto; }
+
+    .controls {
+      margin-top: 12px;
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn { background: var(--navy); color: var(--white); border: none; padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-sec { background: var(--white); color: var(--navy); border: 1px solid var(--border); padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .cue-box {
+      margin-top: 10px;
+      width: 100%;
+      max-width: 1180px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .cue-box.hidden { display: none; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .controls, .cue-box { display: none !important; }
+      .deck-stage { max-width: none; box-shadow: none; border: none; aspect-ratio: auto; }
+      .slide { display: flex !important; page-break-after: always; min-height: 95vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-stage" id="deck">
+    <div class="slide-topbar">
+      <div class="brand-mini">
+        <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+          <path d="M26 10C26 7.8 27.8 6 30 6H34C36.2 6 38 7.8 38 10V22H50C52.2 22 54 23.8 54 26V30C54 32.2 52.2 34 50 34H38V44H26V34H14C11.8 34 10 32.2 10 30V26C10 23.8 11.8 22 14 22H26V10Z" fill="#004080"/>
+          <path d="M22 46C28 33 38 24 51 23C47 35 38 44 26 48L22 46Z" fill="#43A88B"/>
+        </svg>
+        <span>RUMAH SAKIT BHUMI WARAS • PjBL ADPL (24TIF301)</span>
+      </div>
+      <span class="slide-tag" id="slide-counter">Slide 1 / 9</span>
+    </div>
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide active" data-cue="Speaker 1 (Dini): Salam pembuka, perkenalan 4 anggota kelompok, mata kuliah ADPL Pak Teguh Tamrin, dan judul studi kasus Opsi B RS Bhumi Waras.">
+      <span class="badge-lime">Presentasi Tugas Akhir PjBL • UNISNU Jepara</span>
+      <h1>Redesain Arsitektur SIMRS Multi-Platform &amp; Modul <em>E-Prescription</em> Obat pada Rumah Sakit Bhumi Waras</h1>
+      <p class="lead">Pendekatan Standar <strong>ISO/IEC/IEEE 42010</strong>, Modularitas <strong>David Parnas</strong>, Design Patterns, &amp; Uji Beban <strong>Grafana k6</strong> (Skema 2)</p>
+      <div class="grid-4" style="margin-top:8px;">
+        <div class="card"><h3>Dini Aminati Dewi</h3><p>NIM: <strong>251240001613</strong><br/>Speaker 1 — Analis SRS</p></div>
+        <div class="card"><h3>Vina Ariyanti</h3><p>NIM: <strong>251240001650</strong><br/>Speaker 2 — Arsitek</p></div>
+        <div class="card"><h3>M. Dani Prasetya</h3><p>NIM: <strong>251240001595</strong><br/>Speaker 3 — UI/UX Figma</p></div>
+        <div class="card"><h3>M. Hanif Abdillah</h3><p>NIM: <strong>251240001578</strong><br/>Speaker 4 — Backend &amp; k6</p></div>
+      </div>
+      <p style="font-size:12.5px; color:var(--teal); font-weight:600;">Dosen Pengampu: Teguh Tamrin, S.Kom., M.Kom. | Program Studi Teknik Informatika</p>
+    </section>
+
+    <!-- SLIDE 2: MASALAH OPSI B -->
+    <section class="slide" data-cue="Speaker 1 (Dini): Jelaskan 3 permasalahan teknis studi kasus Opsi B (SIMRS RS Bhumi Waras) dan alasan memilih Skema 2.">
+      <h2>1. Latar Belakang &amp; 3 Masalah Arsitektur (Opsi B — SIMRS)</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge-teal">PROB-01 • Skalabilitas</span>
+          <h3>Crash pada 5.000 Users</h3>
+          <p>Sistem lumpuh saat lonjakan beban puncak di unit apotek dan pendaftaran akibat arsitektur monolitik tanpa load balancing &amp; cache.</p>
+        </div>
+        <div class="card">
+          <span class="badge-teal">PROB-02 • Konkurensi</span>
+          <h3>Over-Dispensing Stok</h3>
+          <p>Stok obat terpotong ganda saat beberapa apoteker mengakses resep bersamaan (<em>race condition</em>) tanpa penguncian atomik.</p>
+        </div>
+        <div class="card">
+          <span class="badge-teal">PROB-03 • Tight Coupling</span>
+          <h3>Error DB Stok ke Billing</h3>
+          <p>Perubahan struktur tabel stok obat memicu error pada modul <em>billing</em> karena akses langsung lintas tabel tanpa antarmuka.</p>
+        </div>
+      </div>
+      <div class="card-white">
+        <h3>Skema Pengerjaan: Skema 2 (Minimal Backend + Proof of Concept + k6 Stress Test)</h3>
+        <p>Menggabungkan SRS, IEEE 42010, Prototipe Figma Multi-Platform, kode pola desain, dan pengujian beban empiris dengan Grafana k6.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: SRS & USE CASE -->
+    <section class="slide" data-cue="Speaker 1 (Dini): Paparkan FR-01 s.d. FR-03, target NFR terukur (300+ RPS, <=1.5s, OAuth2/JWT), serta Use Case Diagram.">
+      <h2>2. Spesifikasi Kebutuhan (SRS) &amp; Use Case Diagram</h2>
+      <div class="grid-2">
+        <div style="display:grid; gap:10px;">
+          <div class="card">
+            <h3>Kebutuhan Fungsional (FR)</h3>
+            <p><strong>FR-01:</strong> Pembuatan &amp; pengiriman <em>E-Prescription</em> (Web/Mobile) dengan <code>idempotency_key</code>.<br/>
+               <strong>FR-02:</strong> Validasi &amp; potong stok atomik (<code>409 Conflict</code> anti <em>over-dispensing</em>).<br/>
+               <strong>FR-03:</strong> Sinkronisasi tagihan ke Billing via event <code>BillingDTO</code> terpisah.</p>
+          </div>
+          <div class="card">
+            <h3>Kebutuhan Non-Fungsional (NFR)</h3>
+            <p><strong>NFR-01/02:</strong> Throughput &ge; 300 RPS &amp; Latency p(95) &le; 1,5 detik.<br/>
+               <strong>NFR-03/04:</strong> Keamanan OAuth2/JWT + RBAC; 0 kasus <em>over-dispensing</em>.<br/>
+               <strong>NFR-05/06:</strong> 3 Pilar Parnas &amp; UI Dominan Putih RS Bhumi Waras.</p>
+          </div>
+        </div>
+        <div>
+          <img class="fig-img" src="../assets/diagrams/fig1_use_case.png" alt="Use Case Diagram" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: IEEE 42010 COMPONENT -->
+    <section class="slide" data-cue="Speaker 2 (Vina): Jelaskan standar IEEE 42010, Component Diagram, Provided/Required Interfaces, dan pola Facade-Repository-Observer.">
+      <h2>3. Arsitektur IEEE 42010 &amp; Provided / Required Interfaces</h2>
+      <div class="grid-2">
+        <div>
+          <img class="fig-img" src="../assets/diagrams/fig2_component_ieee42010.png" alt="Component Diagram IEEE 42010" />
+        </div>
+        <div style="display:grid; gap:10px;">
+          <div class="card"><h3>EPrescriptionFacade (Facade)</h3><p>Menyediakan <code>IEPrescriptionAPI</code>; menyederhanakan orkestrasi klien Web &amp; Mobile.</p></div>
+          <div class="card"><h3>InventoryRepository (Repository)</h3><p>Menyediakan <code>IInventoryRepo</code>; membungkus seluruh query internal tabel stok obat.</p></div>
+          <div class="card"><h3>DomainEventBus &rarr; Billing (Observer)</h3><p>Menerbitkan <code>PrescriptionDispensedEvent</code> (<code>BillingDTO</code>) agar Billing terisolasi 100%.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PARNAS & DEPLOYMENT -->
+    <section class="slide" data-cue="Speaker 2 (Vina): Jelaskan 3 Pilar David Parnas dan bagaimana Deployment Diagram mengatasi beban 5.000 concurrent users.">
+      <h2>4. Tiga Pilar David Parnas &amp; Deployment Diagram (5.000 Users)</h2>
+      <div class="grid-3">
+        <div class="card"><span class="badge-lime">Pilar 1</span><h3>Information Hiding</h3><p>Skema tabel <code>#internalStockTable</code> tersembunyi di balik <code>InventoryRepository</code>; perubahan kolom 0% memengaruhi Billing.</p></div>
+        <div class="card"><span class="badge-lime">Pilar 2</span><h3>High Cohesion</h3><p>Tanggung jawab tunggal per modul: Resep, Stok Atomik, dan Penagihan terpisah bersih.</p></div>
+        <div class="card"><span class="badge-lime">Pilar 3</span><h3>Low Coupling</h3><p>Komunikasi Farmasi &rarr; Billing hanya lewat kontrak <code>BillingDTO</code> di <code>DomainEventBus</code>.</p></div>
+      </div>
+      <img class="fig-img" style="max-height:240px;" src="../assets/diagrams/fig3_deployment.png" alt="Deployment Diagram" />
+    </section>
+
+    <!-- SLIDE 6: FIGMA MULTI-PLATFORM -->
+    <section class="slide" data-cue="Speaker 3 (Dani): Pindah ke tab Figma! Tunjukkan page terpisah Mobile Mode (7 layar) dan Desktop Mode (6 layar) serta Play Prototype.">
+      <h2>5. Prototipe UI/UX Multi-Platform Figma (Dominan Putih)</h2>
+      <div class="grid-2">
+        <div class="card-white" style="text-align:center;">
+          <span class="badge-teal">Page: 01 — Mobile Mode (375x812) • 7 Layar</span>
+          <img class="fig-img" style="max-height:300px;" src="../assets/screenshots/figma_mobile_katalog.png" alt="Figma Mobile Mode" />
+        </div>
+        <div class="card-white" style="text-align:center;">
+          <span class="badge-teal">Page: 02 — Desktop Mode (1440x900) • 6 Layar</span>
+          <img class="fig-img" style="max-height:300px;" src="../assets/screenshots/figma_desktop_farmasi.png" alt="Figma Desktop Mode" />
+        </div>
+      </div>
+      <p style="font-size:12.5px; color:var(--muted); text-align:center;">Palet RS Bhumi Waras: White <code>#FFFFFF</code> (60%), Deep Navy <code>#004080</code> (20%), Teal <code>#43A88B</code> (12%), Lime Green <code>#ADE88B</code> (8%).</p>
+    </section>
+
+    <!-- SLIDE 7: CODE & AUDIT -->
+    <section class="slide" data-cue="Speaker 4 (Hanif): Buka VS Code pada backend-poc/src/ dan audit/AUDIT_KUALITAS_KODE.md untuk walkthrough implementasi pola desain.">
+      <h2>6. Implementasi PoC Pola Desain &amp; Audit Kualitas Kode</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Bukti Implementasi pada <code>backend-poc/src/</code></h3>
+          <p>• <strong>EPrescriptionFacade.js:</strong> Gerbang tunggal create &amp; dispense resep.<br/>
+             • <strong>InventoryRepository.js:</strong> Field privat <code>#internalStockTable</code>.<br/>
+             • <strong>InventoryService.js:</strong> <code>#withAtomicLock</code> + <code>idempotencyKey</code>.<br/>
+             • <strong>DomainEventBus.js &amp; BillingService.js:</strong> Pola <em>Observer</em>.<br/>
+             • <strong>authMiddleware.js:</strong> <em>Stateless</em> HS256 JWT + RBAC.</p>
+        </div>
+        <div class="card">
+          <span class="badge-lime">Audit Statis: LULUS 100%</span>
+          <h3>Metrik Audit Kualitas Kode</h3>
+          <p>• <strong>11 file sumber</strong> lulus <code>node --check</code> (0 error sintaks).<br/>
+             • Total <strong>610 baris kode efektif (LOC)</strong>.<br/>
+             • Rata-rata kompleksitas siklomatik: <strong>4,91</strong> (sehat &le; 10).<br/>
+             • Verifikasi Parnas: <strong>0 impor</strong> dari Billing ke modul stok.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: K6 STRESS TEST -->
+    <section class="slide" data-cue="Speaker 4 (Hanif): Pindah ke Terminal PowerShell dan jalankan live k6 concurrency test & load test pada port 3001!">
+      <h2>7. Demo &amp; Hasil Empiris Stress Test (Grafana k6)</h2>
+      <img class="fig-img" style="max-height:300px;" src="../assets/diagrams/fig4_k6_metrics.png" alt="Grafik Hasil k6" />
+      <div class="grid-4">
+        <div class="card"><span class="badge-lime">NFR-01 LULUS</span><h3>449,69 RPS</h3><p>15.750 req / 35 detik</p></div>
+        <div class="card"><span class="badge-lime">NFR-02 LULUS</span><h3>1,94 ms p(95)</h3><p>Batas &le; 1.500 ms</p></div>
+        <div class="card"><span class="badge-lime">RELIABILITY</span><h3>0,00% Error</h3><p>15.748 / 15.748 checks OK</p></div>
+        <div class="card"><span class="badge-lime">NFR-04 LULUS</span><h3>0 Over-Dispense</h3><p>10 OK / 10 Tolak (409)</p></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: PENUTUP -->
+    <section class="slide" data-cue="Speaker 1 (Dini): Tunjukkan sekilas web HMS penuh di localhost:3000 lalu bacakan kesimpulan dan ucapan terima kasih.">
+      <span class="badge-lime">Kesimpulan Proyek Akhir</span>
+      <h1>Seluruh Permasalahan RS Bhumi Waras Teratasi Secara Terukur</h1>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Ringkasan Capaian</h3>
+          <p>1. <strong>PROB-01 Tuntas:</strong> Klaster <em>stateless</em> + JWT menembus <strong>449,69 RPS</strong> &amp; latensi p(95) <strong>1,94 ms</strong>.<br/>
+             2. <strong>PROB-02 Tuntas:</strong> <em>Atomic Lock</em> menghasilkan <strong>0 kasus <em>over-dispensing</em></strong>.<br/>
+             3. <strong>PROB-03 Tuntas:</strong> <em>Information Hiding</em> + <em>Observer</em> memutus ketergantungan DB stok ke Billing.</p>
+        </div>
+        <div class="card-white">
+          <h3>Aset &amp; Implementasi Lanjutan</h3>
+          <p>• <strong>Figma:</strong> <code>figma.com/design/eQByh4Hi0Afj40WgjOSpL6</code><br/>
+             • <strong>PoC &amp; Stress Test:</strong> <code>backend-poc/</code> &amp; <code>stress-test/</code><br/>
+             • <strong>Bonus Full Web App HMS:</strong> <code>http://localhost:3000</code> (12 Modul, 9 Role, 20 Tabel SQLite)</p>
+        </div>
+      </div>
+      <h2 style="text-align:center; color:var(--teal); margin-top:8px;">Terima Kasih — Wassalamualaikum Wr. Wb.</h2>
+    </section>
+  </div>
+
+  <div class="controls">
+    <div style="display:flex; gap:8px;">
+      <button class="btn-sec" onclick="prevSlide()">&larr; Sebelumnya</button>
+      <button class="btn" onclick="nextSlide()">Selanjutnya &rarr;</button>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn-sec" onclick="toggleCue()">Toggle Catatan Pembicara</button>
+      <button class="btn-sec" onclick="toggleFullscreen()">Fullscreen (F11)</button>
+      <button class="btn-sec" onclick="window.print()">Cetak / PDF</button>
+    </div>
+  </div>
+
+  <div class="cue-box" id="cue-box">
+    <strong>Catatan Pembicara:</strong> <span id="cue-text"></span>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    let idx = 0;
+
+    function renderSlide() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} / ${slides.length}`;
+      document.getElementById('cue-text').textContent = slides[idx].dataset.cue || '';
+    }
+    function nextSlide() { idx = (idx + 1) % slides.length; renderSlide(); }
+    function prevSlide() { idx = (idx - 1 + slides.length) % slides.length; renderSlide(); }
+    function toggleCue() { document.getElementById('cue-box').classList.toggle('hidden'); }
+    function toggleFullscreen() {
+      const el = document.getElementById('deck');
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+    });
+    renderSlide();
+  </script>
+</body>
+</html>
